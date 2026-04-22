@@ -1,26 +1,153 @@
+/* ============================================================
+   Devnagri — Global Styles
+   Design system tokens, Tailwind v4 theme, and keyframe animations
+   ============================================================ */
+
 @import "tailwindcss";
 
-:root {
-  --background: #ffffff;
-  --foreground: #171717;
-}
-
+/* ---- Tailwind v4 custom theme ---- */
 @theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-charcoal: #1a1a1a;
+  --color-charcoal-light: #2a2a2a;
+  --color-charcoal-dark: #0e0e0e;
+  --color-amber: #ffb347;
+  --color-amber-light: #ffd080;
+  --color-amber-dim: rgba(255, 179, 71, 0.12);
+  --color-amber-glow: rgba(255, 179, 71, 0.35);
+  --color-vermillion: #c0392b;
+  --color-vermillion-dim: rgba(192, 57, 43, 0.15);
+  --color-parchment: #f5f0e1;
+  --color-stone: #d4c5a9;
+  --color-ink: #2c2416;
+  --font-heading: var(--font-tiro);
+  --font-body: var(--font-cormorant);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
-  }
+/* ---- Base resets ---- */
+:root {
+  --background: #0e0e0e;
+  --foreground: #f5f0e1;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: auto; /* Lenis handles smooth scroll */
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-body), "Cormorant Garamond", serif;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+/* ---- Stone Jaali lattice pattern overlay ---- */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' stroke='%23ffb347' stroke-width='0.5'%3E%3Ccircle cx='30' cy='30' r='20'/%3E%3Ccircle cx='30' cy='30' r='10'/%3E%3Cline x1='30' y1='0' x2='30' y2='60'/%3E%3Cline x1='0' y1='30' x2='60' y2='30'/%3E%3Cline x1='0' y1='0' x2='60' y2='60'/%3E%3Cline x1='60' y1='0' x2='0' y2='60'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 60px 60px;
+  opacity: 0.03;
+  pointer-events: none;
+  z-index: 0;
+}
+
+/* ---- Scrollbar ---- */
+::-webkit-scrollbar {
+  width: 6px;
+}
+::-webkit-scrollbar-track {
+  background: var(--background);
+}
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 179, 71, 0.25);
+  border-radius: 3px;
+}
+
+/* ---- Selection ---- */
+::selection {
+  background: rgba(255, 179, 71, 0.3);
+  color: #fff;
+}
+
+
+/* ============================================================
+   KEYFRAME ANIMATIONS
+   ============================================================ */
+
+/* India SVG map stroke drawing */
+@keyframes drawStroke {
+  to {
+    stroke-dashoffset: 0;
+  }
+}
+
+/* Mandala slow rotation */
+@keyframes mandalaRotate {
+  from { transform: rotate(0deg); }
+  to   { transform: rotate(360deg); }
+}
+
+/* Diya flame pulse on map markers */
+@keyframes diyaPulse {
+  0%, 100% {
+    box-shadow: 0 0 8px 2px rgba(255, 179, 71, 0.4),
+                0 0 20px 4px rgba(255, 179, 71, 0.15);
+    transform: scale(1);
+  }
+  50% {
+    box-shadow: 0 0 14px 4px rgba(255, 179, 71, 0.7),
+                0 0 36px 8px rgba(255, 179, 71, 0.25);
+    transform: scale(1.08);
+  }
+}
+
+/* Flame flicker for diya tip */
+@keyframes flameFlicker {
+  0%, 100% { transform: scaleY(1) scaleX(1); opacity: 1; }
+  25% { transform: scaleY(1.15) scaleX(0.9); opacity: 0.9; }
+  50% { transform: scaleY(0.9) scaleX(1.1); opacity: 1; }
+  75% { transform: scaleY(1.1) scaleX(0.95); opacity: 0.85; }
+}
+
+/* Scroll chevron bounce */
+@keyframes chevronBounce {
+  0%, 100% { transform: translateY(0); opacity: 1; }
+  50%      { transform: translateY(10px); opacity: 0.5; }
+}
+
+/* Sound wave bars */
+@keyframes soundBar1 {
+  0%, 100% { height: 4px; }
+  50%      { height: 16px; }
+}
+@keyframes soundBar2 {
+  0%, 100% { height: 8px; }
+  50%      { height: 20px; }
+}
+@keyframes soundBar3 {
+  0%, 100% { height: 6px; }
+  50%      { height: 14px; }
+}
+
+/* ---- Temple arch button shape ---- */
+.btn-arch {
+  border-radius: 50% 50% 8px 8px / 30% 30% 8px 8px;
+  padding: 14px 32px 12px;
+}
+
+/* ---- Mapbox overrides ---- */
+.mapboxgl-ctrl-logo,
+.mapboxgl-ctrl-attrib {
+  opacity: 0.3;
 }
